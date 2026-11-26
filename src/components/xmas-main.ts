@@ -1,18 +1,18 @@
-import { LitElement, html, css } from 'lit';
+import { LitElement, html, css } from "lit";
 
 // eslint-disable-next-line import/extensions
-import { property, customElement } from 'lit/decorators.js';
+import { property, customElement } from "lit/decorators.js";
 
-import { store } from '../store';
-import { popupImage } from '../actions/app';
-import { Pages, XmasCardData } from './card-type';
+import { store } from "../store";
+import { popupImage } from "../actions/app";
+import { Pages, XmasCardData } from "./card-type";
 
-import './popup-image';
+import "./popup-image";
 
-@customElement('xmas-main')
+@customElement("xmas-main")
 export class xmasMain extends LitElement {
   @property({ type: String })
-  private _page: Pages = 'card';
+  private _page: Pages = "card";
 
   @property({ type: Object })
   xmasCardData: XmasCardData;
@@ -64,18 +64,18 @@ export class xmasMain extends LitElement {
 
   render() {
     switch (this._page) {
-      case 'image':
-        store.dispatch(popupImage('', '', 0, 0, ''));
+      case "image":
+        store.dispatch(popupImage("", "", 0, 0, ""));
         return html` <xmas-image></xmas-image>`;
 
-      case 'large':
-        return html`<popup-image inert role="tooltip"></popup-image>
-          <xmas-large-image></xmas-large-image>`;
+      case "large":
+        return html`<xmas-large-image></xmas-large-image
+          ><popup-image inert role="tooltip"></popup-image>`;
 
       default:
         break;
     }
-    return html` <popup-image></popup-image>
-      <xmas-card></xmas-card>`;
+    return html`<xmas-card></xmas-card
+      ><popup-image inert role="tooltip"></popup-image> `;
   }
 }
