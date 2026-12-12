@@ -1,7 +1,7 @@
 // https://www.codespeedy.com/display-an-image-from-base64-code-in-html/
 // magick identify -format "%wx%h"  ../2023/originals/O-15.jpg
 
-import fs, { PathLike } from 'fs';
+import fs, { PathLike } from "fs";
 import {
   CardItem,
   CardSide,
@@ -9,18 +9,18 @@ import {
   destLarge,
   destSmall,
   destVerySmall,
-} from '../../src/components/card-type';
-import { readCSV } from './readCSV';
-import { saveTheData } from './saveTheData';
-import { processSizes } from './readSizes';
+} from "../../src/components/card-type";
+import { readCSV } from "./readCSV";
+import { saveTheData } from "./saveTheData";
+import { processSizes } from "./readSizes";
 
-const year = '2025';
-const frontPrefix = 'O-';
-const backPrefix = 'B-';
-const sizesFile = 'sizes.txt';
-const lSize = '1024x1024';
-const sSize = '320x320';
-const wSize = '400@';
+const year = "2026";
+const frontPrefix = "O-";
+const backPrefix = "B-";
+const sizesFile = "sizes.txt";
+const lSize = "1024x1024";
+const sSize = "320x320";
+const wSize = "400@";
 const destDirRoot = `../${year}/images`;
 const destDirFront = `${destDirRoot}/front`;
 const destDirBack = `${destDirRoot}/back`;
@@ -54,7 +54,7 @@ function processImage(
   sourceImage: string,
   destImageL: string,
   destImageS: string,
-  destImageW: string
+  destImageW: string,
 ) {
   let text = `magick ${sourceImage} -resize ${lSize} ${destImageL}\n`;
   text += `magick ${sourceImage} -resize ${sSize} ${destImageS}\n`;
@@ -70,11 +70,11 @@ function writeImage(
   index: number,
   side: CardSide,
   sidePrefix: string,
-  dirRoot: string
+  dirRoot: string,
 ) {
-  let text = '';
+  let text = "";
   const sourceImage = fs.existsSync(
-    `../${year}/originals/${sidePrefix}${card.i}.jpg`
+    `../${year}/originals/${sidePrefix}${card.i}.jpg`,
   )
     ? `../${year}/originals/${sidePrefix}${card.i}.jpg`
     : `../${year}/originals/${sidePrefix}${card.i}.png`;
@@ -88,7 +88,7 @@ function writeImage(
     sourceImage,
     destImageL,
     destImageS,
-    destImageW
+    destImageW,
   );
   return text;
 }
@@ -101,33 +101,33 @@ async function createTheScript(data: XmasCardData) {
   // Write header
   text += `echo side,tag,width,height>>${sizesFile}\n`;
   front.cardData.forEach((card, index) => {
-    text += writeImage(card, index, 'front', frontPrefix, destDirFront);
+    text += writeImage(card, index, "front", frontPrefix, destDirFront);
   });
 
   back.cardData.forEach((card, index) => {
-    text += writeImage(card, index, 'back', backPrefix, destDirBack);
+    text += writeImage(card, index, "back", backPrefix, destDirBack);
   });
 
   // Front
   text += processImage(
-    'front',
-    'm',
+    "front",
+    "m",
     `../${year}/originals/${front.cardGrid.i}`,
     `${destDirFront}/${destLarge}.webp`,
     `${destDirFront}/${destSmall}.webp`,
-    `${destDirFront}/${destVerySmall}.webp`
+    `${destDirFront}/${destVerySmall}.webp`,
   );
   // Back
   text += processImage(
-    'back',
-    'm',
+    "back",
+    "m",
     `../${year}/originals/${back.cardGrid.i}`,
     `${destDirBack}/${destLarge}.webp`,
     `${destDirBack}/${destSmall}.webp`,
-    `${destDirBack}/${destVerySmall}.webp`
+    `${destDirBack}/${destVerySmall}.webp`,
   );
 
-  await saveTheData('script.cmd', text);
+  await saveTheData("script.cmd", text);
 }
 
 async function doTheWork() {
