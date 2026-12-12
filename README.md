@@ -5,7 +5,7 @@ Christmas card display
 # To add a year
 
 1. Create new year folder
-2. Create xmas-year.csv
+2. Create xmas-year.csv When editing in Excel save as CSV Unicode!
 3. Create and add originals (images)
 4. Edit `tool/src/index.ts` for correct year
 5. Comment out line 137 `await processSizes(cardData, year, sizesFile, destDirFront, destDirBack);`

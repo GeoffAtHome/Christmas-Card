@@ -1,33 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="Christmas card" content="Christmas card display" />
+    <base href="/" />
+    <link rel="icon" href="favicon.ico" />
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="Christmas card" content="Christmas card display" />
-  <base href="/" />
+    <script>
+      // Redux assumes `process.env.NODE_ENV` exists in the ES module build.
+      // https://github.com/reactjs/redux/issues/2907
+      window.process = { env: { NODE_ENV: "production" } };
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+        background-color: #ededed;
+      }
+    </style>
+    <title>Christmas Card</title>
+  </head>
 
-  <script>
-    // Redux assumes `process.env.NODE_ENV` exists in the ES module build.
-    // https://github.com/reactjs/redux/issues/2907
-    window.process = { env: { NODE_ENV: 'production' } };
-  </script>
-  <style>
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: sans-serif;
-      background-color: #ededed;
-    }
-  </style>
-  <title>Christmas Card</title>
-</head>
+  <body>
+    <main-app></main-app>
 
-<body>
-  <main-app></main-app>
-
-  <script type="module" src="./src/components/main-app.ts"></script>
-</body>
-
+    <script type="module" src="./src/components/main-app.ts"></script>
+  </body>
 </html>
